@@ -259,12 +259,12 @@ export default function AhokuCaseStudy() {
               <h2 className="text-[28px] font-semibold leading-[42px] text-black" style={dm}>Understanding the problem</h2>
             </div>
             <p className="text-[17px] font-light leading-[27px] text-[#525252]" style={dm}>
-              To understand why users were disengaging, I interviewed 15 elderly users who used the device for a month. What I heard wasn't just about usability, it was more personal. After synthesizing the research, four patterns came up across almost every conversation:
+              To understand why users were disengaging, I ran a usability test with 15 elderly users who had already used the device for a month, asking each to log one health reading, then interviewed them afterward. What I heard wasn't just about usability, it was more personal. After synthesizing the research, four patterns came up across almost every conversation:
             </p>
             {/* 4 insight cards */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-[24px]">
               {[
-                { heading: 'Information overload:', body: 'The device tracked dozens of metrics, but users only needed 2–3 relevant to their conditions.' },
+                { heading: 'Information overload:', body: 'The device tracked dozens of metrics, but users only needed a few that mattered to them.' },
                 { heading: 'Inputs that were hard to complete:', body: "Both manual entry and automatic device pairing were difficult enough that users stopped trying." },
                 { heading: 'No personalization:', body: 'Nothing about the experience reflected their individual needs.' },
                 { heading: 'A visual design that added friction:', body: 'Small tap targets, low contrast, and dense layouts made even basic navigation stressful.' },
@@ -288,44 +288,57 @@ export default function AhokuCaseStudy() {
             <div className="flex flex-col gap-[10px]">
               <SectionLabel text="Key Insights" />
               <h2 className="text-[28px] font-semibold leading-[42px] text-black" style={dm}>
-                Two patterns kept surfacing: too much to see,<br />and too hard to connect.
+                Two patterns kept surfacing: too much to see, too hard to connect.
               </h2>
             </div>
-            {/* Insight 1 */}
-            <div className="flex flex-col gap-[16px]" style={{ padding: '24px 0 0 0' }}>
-              <div className="flex items-center gap-[16px]">
-                <div className="flex items-center justify-center rounded-full text-[#4A77FF] text-[24px] font-semibold flex-shrink-0" style={{ width: 52, height: 52, background: 'rgba(137,197,234,0.35)' }}>1</div>
-                <h3 className="text-[24px] font-semibold leading-[27px] text-[#525252]" style={dm}>Showing everything meant nothing stood out</h3>
+            {/* Row 1: the two insights side by side. Row 2: the original design */}
+            <div className="flex flex-col" style={{ gap: 40, padding: '8px 0 16px' }}>
+              <div className="grid grid-cols-1 md:grid-cols-[1fr_1px_1fr]" style={{ gap: 40 }}>
+                {/* Insight 1 */}
+                <div className="flex flex-col gap-[16px]">
+                  <div className="flex flex-col gap-[4px]">
+                    <span style={{ ...dm, flexShrink: 0, fontSize: 40, fontWeight: 500, lineHeight: '42px', color: '#D9D9D9' }}>01</span>
+                    <h3 style={{ ...dm, letterSpacing: '0.01em', fontSize: 20, fontWeight: 400, lineHeight: '30px', color: '#000000', margin: 0 }}>More information wasn't always more helpful</h3>
+                  </div>
+                  <p className="text-[14px] font-light leading-[24px] text-[#525252]" style={dm}>
+                    The device tracked dozens of metrics, but most users only needed a few that mattered to them. Showing everything at once made it harder to find the information they actually cared about.
+                  </p>
+                </div>
+                <div className="h-px md:h-auto md:w-px" style={{ background: '#DCDCDC' }} />
+                {/* Insight 2 */}
+                <div className="flex flex-col gap-[16px]">
+                  <div className="flex flex-col gap-[4px]">
+                    <span style={{ ...dm, flexShrink: 0, fontSize: 40, fontWeight: 500, lineHeight: '42px', color: '#D9D9D9' }}>02</span>
+                    <h3 style={{ ...dm, letterSpacing: '0.01em', fontSize: 20, fontWeight: 400, lineHeight: '30px', color: '#000000', margin: 0 }}>Every extra tap was another chance to fail.</h3>
+                  </div>
+                  <p className="text-[14px] font-light leading-[24px] text-[#525252]" style={dm}>
+                    With small buttons crowding the screen, users mis-tapped, and 80% abandoned pairing. Many later shared that they gave up or waited for family to help. The path to independent use was fewer interactions.
+                  </p>
+                </div>
               </div>
-              <p className="text-[17px] font-light leading-[27px] text-[#525252]" style={dm}>
-                The device tracked dozens of metrics with equal prominence — but most users needed only the 2–3 tied to their conditions. Everything competing at once turned a simple check into a search.
-              </p>
-            </div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-              <p className="text-[14px] font-light leading-[27px] text-[#525252]" style={dm}>
-                Example of the original Health Book Dashboard design:
-              </p>
-              <img
-                src="/images/ahoku/original-dashboard.png"
-                alt="Original Health Book Dashboard"
-                className="w-full rounded-[16px]"
-                style={{ display: 'block', boxShadow: '5px 5px 12px 0px rgba(0,0,0,0.12), -4px -4px 12px 0px rgba(82,82,82,0.12)' }}
-              />
-            </div>
-            {/* Insight 2 */}
-            <div className="flex flex-col gap-[16px]" style={{ padding: '24px 0' }}>
-              <div className="flex items-center gap-[16px]">
-                <div className="flex items-center justify-center rounded-full text-[#4A77FF] text-[24px] font-semibold flex-shrink-0" style={{ width: 52, height: 52, background: 'rgba(137,197,234,0.35)' }}>2</div>
-                <h3 className="text-[24px] font-semibold leading-[27px] text-[#525252]" style={dm}>Logging was too hard to finish alone.</h3>
+              {/* Original design: caption centered above the image */}
+              <div className="flex flex-col" style={{ gap: 12 }}>
+                <span style={{ ...dm, letterSpacing: '0.01em', fontSize: 14, fontWeight: 300, lineHeight: '22px', color: '#979797', textAlign: 'center' }}>
+                  The original <em>Health Book Dashboard</em> design: every metric given equal weight.
+                </span>
+                <img
+                  src="/images/ahoku/original-dashboard.png"
+                  alt="Original Health Book Dashboard"
+                  className="w-full"
+                  style={{ borderRadius: 28, display: 'block', boxShadow: '0px 12px 12px 0px rgba(0,0,0,0.12)' }}
+                />
               </div>
-              <p className="text-[17px] font-light leading-[27px] text-[#525252]" style={dm}>
-                Manual entry and device pairing both broke down mid-task, and 80% abandoned pairing partway. Small tap targets, low contrast, and dense layouts made every step harder. Users gave up, or waited for family to visit and help.
-              </p>
             </div>
-            <CalloutCard
-              pill="Solution"
-              body="Strip back what wasn't needed, and make what remained effortless: automated where possible, and simple enough to do alone when it wasn't."
-            />
+          </div>
+        </section>
+
+        {/* SOLUTION STATEMENT */}
+        <section id="solution-statement" className="flex flex-col items-center" style={{ background: '#525252', padding: '80px 40px' }}>
+          <div className="flex flex-col gap-[24px] fade-section" style={{ maxWidth: 920, width: '100%' }}>
+            <Pill text="Design principle" />
+            <span style={{ ...dm, fontSize: 32, fontWeight: 600, lineHeight: '1.4em', color: '#FFFFFF' }}>
+              Strip back what wasn't needed, and make what remained effortless: automated where possible, and simple enough to do alone when it wasn't.
+            </span>
           </div>
         </section>
 
@@ -334,18 +347,15 @@ export default function AhokuCaseStudy() {
           <div className="flex flex-col gap-[24px] fade-section" style={{ maxWidth: 920, width: '100%' }}>
             <div className="flex flex-col gap-[10px]">
               <SectionLabel text="Solution Highlights" />
-              <div style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 24 }}>
-                <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', padding: '5px 0', flexShrink: 0 }}>
-                  <span style={{ ...dm, fontSize: 64, fontWeight: 500, lineHeight: '42px', color: '#D9D9D9' }}>01</span>
+              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: '12px 40px' }}>
+                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 4 }}>
+                  <span style={{ ...dm, fontSize: 14, fontWeight: 700, letterSpacing: '0.12em', lineHeight: '22px', color: '#4A77FF', textTransform: 'uppercase' }}>01 · Setting up the device</span>
+                  <h2 style={{ ...dm, fontSize: 28, fontWeight: 500, lineHeight: '42px', color: '#000000', margin: 0 }}>A dashboard built around each person's own metrics</h2>
                 </div>
-                <h2 style={{ ...dm, fontSize: 28, fontWeight: 500, lineHeight: '42px', color: '#000000', margin: 0 }}>Personalized Dashboard</h2>
               </div>
             </div>
-            <p className="text-[24px] font-bold leading-[36px] text-[#4A77FF]" style={dm}>
-              If users only care about 2–3 metrics, why show them everything?
-            </p>
             <p className="text-[17px] font-light leading-[27px] text-[#525252]" style={dm}>
-              I designed a customizable dashboard where users select their priority metrics. Their top three appear prominently every time they open the device, with everything else accessible by scrolling. Instead of opening the device and scanning through a cluttered screen, users arrive directly at what they came for. That shift—from searching to arriving—makes the experience feel calmer and more in their control.
+              Users choose their priority metrics, and their top three appear first every time the device opens. Everything else is a scroll away, so a check feels like arriving, not searching.
             </p>
             <img
               src="/images/ahoku/solution-1.gif"
@@ -359,16 +369,14 @@ export default function AhokuCaseStudy() {
         {/* SOLUTION 2 */}
         <section id="solution-2" className="flex flex-col items-center bg-white" style={{ padding: '80px 40px', gap: 24 }}>
           <div className="flex flex-col gap-[24px] fade-section" style={{ maxWidth: 920, width: '100%' }}>
-            <div style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 24 }}>
-              <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', padding: '5px 0', flexShrink: 0 }}>
-                <span style={{ ...dm, fontSize: 64, fontWeight: 500, lineHeight: '42px', color: '#D9D9D9' }}>02</span>
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: '12px 40px' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 4 }}>
+                  <span style={{ ...dm, fontSize: 14, fontWeight: 700, letterSpacing: '0.12em', lineHeight: '22px', color: '#4A77FF', textTransform: 'uppercase' }}>02 · Logging every day</span>
+                <h2 style={{ ...dm, fontSize: 28, fontWeight: 500, lineHeight: '42px', color: '#000000', margin: 0 }}>Automatic detection, measurement, and logging</h2>
               </div>
-              <h2 style={{ ...dm, fontSize: 28, fontWeight: 500, lineHeight: '42px', color: '#000000', margin: 0 }}>Automatic Input</h2>
             </div>
             <p className="text-[17px] font-light leading-[27px] text-[#525252]" style={dm}>
-              The original flow required users to manually navigate between two devices, which causes confusion and easy to get wrong.{' '}
-              <strong>The redesign makes it hands-free.</strong>{' '}
-              Users simply place their measurement device near the ANT: the device automatically detects it, tracks the measurement in progress, and records the result. A live status indicator on the screen guides users through each stage, so the experience feels seamless across both devices.
+              Put on the measurement device, and the ANT connects and records the reading automatically. No tapping device images or navigating screens.
             </p>
             <img
               src="/images/ahoku/solution-2.gif"
@@ -382,19 +390,14 @@ export default function AhokuCaseStudy() {
         {/* SOLUTION 3 */}
         <section id="solution-3" className="flex flex-col items-center bg-white" style={{ padding: '80px 40px', gap: 24 }}>
           <div className="flex flex-col gap-[24px] fade-section" style={{ maxWidth: 920, width: '100%' }}>
-            <div style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: 24 }}>
-              <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', padding: '5px 0', flexShrink: 0 }}>
-                <span style={{ ...dm, fontSize: 64, fontWeight: 500, lineHeight: '42px', color: '#D9D9D9' }}>03</span>
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: '12px 40px' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 4 }}>
+                  <span style={{ ...dm, fontSize: 14, fontWeight: 700, letterSpacing: '0.12em', lineHeight: '22px', color: '#4A77FF', textTransform: 'uppercase' }}>03 · Logging by hand</span>
+                <h2 style={{ ...dm, fontSize: 28, fontWeight: 500, lineHeight: '42px', color: '#000000', margin: 0 }}>Manual entry with bigger buttons and a clearer screen</h2>
               </div>
-              <h2 style={{ ...dm, fontSize: 28, fontWeight: 500, lineHeight: '42px', color: '#000000', margin: 0 }}>Manual Input</h2>
             </div>
-            <p className="text-[24px] font-bold leading-[36px] text-[#4A77FF]" style={dm}>
-              Small buttons, a crowded layout, a notes field no one ever used.
-            </p>
             <p className="text-[17px] font-light leading-[27px] text-[#525252]" style={dm}>
-              For times when automatic input isn't available, users can log data manually. But the original manual flow had its own friction points: easy-to-mis-tap buttons, a number pad with awkward placement, and a notes field almost no one used taking up prime screen space.
-              <br /><br />
-              I enlarged tap targets, repositioned and scaled up the number pad, and a scrollable note field. On a constrained screen, these refinements directly impact whether elderly users can complete entries accurately and independently.
+              When automatic isn't available, logging takes fewer, easier taps: larger buttons, a side number pad, and the rarely used notes field out of the way.
             </p>
             <img
               src="/images/ahoku/solution-3.gif"
