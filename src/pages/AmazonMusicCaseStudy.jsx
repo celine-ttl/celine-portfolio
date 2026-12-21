@@ -118,7 +118,7 @@ function GifPlaceholder({ height }) {
   )
 }
 
-function SolutionBlock({ caption, heading, body, flex, gifSrc, media }) {
+function SolutionBlock({ caption, heading, body, flex, gifSrc, videoSrc, media }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 24, ...(flex ? { flex: 1, minWidth: 0 } : {}) }}>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
@@ -130,7 +130,9 @@ function SolutionBlock({ caption, heading, body, flex, gifSrc, media }) {
       </div>
       {media
         ? media
-        : gifSrc
+        : videoSrc
+          ? <video src={videoSrc} autoPlay muted loop playsInline style={{ width: '100%', aspectRatio: '812 / 1080', objectFit: 'cover', borderRadius: 24, display: 'block', flexShrink: 0 }} />
+          : gifSrc
           ? <img src={gifSrc} alt="" style={{ width: '100%', aspectRatio: '812 / 1080', objectFit: 'cover', borderRadius: 24, display: 'block', flexShrink: 0 }} />
           : <GifPlaceholder height={600} />}
     </div>
@@ -757,9 +759,9 @@ export default function AmazonMusicCaseStudy() {
               <SolutionBlock
                 flex
                 caption="Being noticed by the platform"
-                heading="Guiding recognition, not just content"
-                body="Signals accumulate as the relationship deepens, each one appearing only once it's earned."
-                gifSrc="/images/amazon-music/solution-3.gif"
+                heading="Recognition users can see"
+                body="From a small signal for a following, to a full celebration the moment a listener becomes a superfan."
+                videoSrc="/videos/amazon-music-solution-3-full.mp4"
               />
               <SolutionBlock
                 flex
