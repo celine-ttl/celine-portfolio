@@ -171,7 +171,7 @@ export default function About() {
             }}
           >
             <img
-              src="/images/about/aboutme-collage.png"
+              src="/images/about/aboutme-collage-2.png"
               alt="Celine"
               style={{ width: '100%', height: 'auto', display: 'block' }}
             />
